@@ -1,11 +1,42 @@
+Ini kodenya, salin semua:
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Web Pertamaku</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kejutan Buat Bella</title>
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#,#);color:white;text-align:center;padding:60px 20px;min-height:100vh}
+h1{font-size:42px}.nama{color:#}
+button{background:#;color:white;border:none;padding:16px 32px;border-radius:30px;font-size:18px}
+#kejutan{display:none;margin-top:30px;background:rgba(255,255,255,.15);padding:24px;border-radius:20px}
+.hati{font-size:40px;animation:naik 1s infinite alternate}
+@keyframes naik{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+</style>
 </head>
 <body>
-  <h1>Halo, ini web pertamaku!</h1>
-  <p>Namaku Khitatsu.</p>
-  <button>Klik aku</button>
+<p>Kejutan spesial buat kamu</p>
+<h1>Hai, <span class="nama">Bella!</span></h1>
+<p>Ada kotak kejutan yang lagi nungguin kamu. Kira-kira isinya apa, ya?</p>
+<div class="hati">🎁</div><br>
+<button onclick="buka()">Buka Kejutannya!</button>
+<div id="kejutan">
+<h2>Buat Kaila Syifa Bella</h2>
+<p>Bella itu anak hebat dan disayang!</p>
+<p>Semoga Bella selalu sehat, ceria, dan bahagia ya. Ibumu pasti bangga punya anak sebaik kamu.</p>
+<p>🤗 Peluk dari Om 🤗</p>
+</div>
+<script>
+function buka(){
+document.getElementById('kejutan').style.display='block';
+for(let i=0;i<40;i++){
+let s=document.createElement('div');s.textContent='🎉';
+s.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(16+Math.random()*24)+'px;transition:2.5s;z-index:9';
+document.body.appendChild(s);
+setTimeout(()=>{s.style.top='110vh'},50);
+setTimeout(()=>s.remove(),2700);
+}}
+</script>
 </body>
 </html>
