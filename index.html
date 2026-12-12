@@ -5,27 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kejutan Buat Bella</title>
 <style>
-body{margin:0;font-family:sans-serif;background:purple;color:white;text-align:center;padding:60px 20px;min-height:100vh}
-h1{font-size:42px}.nama{color:pink}
-button{background:deeppink;color:white;border:none;padding:16px 32px;border-radius:30px;font-size:18px}
-#kejutan{display:none;margin-top:30px;background:darkviolet;padding:24px;border-radius:20px}
-.hati{font-size:40px}
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,indigo,purple,hotpink);color:white;text-align:center;padding:50px 20px;min-height:100vh;overflow-x:hidden}
+h1{font-size:46px}.nama{color:pink}
+button{background:deeppink;color:white;border:none;padding:16px 32px;border-radius:30px;font-size:18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);margin:6px}
+#kejutan{display:none;margin:30px auto;max-width:440px;background:darkviolet;padding:24px;border-radius:20px}
+.hati{font-size:60px;animation:naik 1s infinite alternate}
+@keyframes naik{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.balon{position:fixed;bottom:-70px;font-size:42px;animation:terbang 8s linear infinite;z-index:1;cursor:pointer}
+@keyframes terbang{to{transform:translateY(-120vh)}}
+.bintang{position:fixed;color:gold;animation:kelip 1.2s infinite alternate;z-index:1}
+@keyframes kelip{from{opacity:.2}to{opacity:1}}
+.isi{position:relative;z-index:2}
+.hewan{font-size:48px;cursor:pointer;margin:0 8px}
+.pelangi{background:linear-gradient(90deg,red,orange,gold,lime,cyan,violet);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:bold;font-size:22px}
 </style>
 </head>
 <body>
+<div class="isi">
 <p>Kejutan spesial buat kamu</p>
 <h1>Hai, <span class="nama">Bella!</span></h1>
+<p class="pelangi">Bella itu anak hebat dan disayang!</p>
 <p>Ada kotak kejutan yang lagi nungguin kamu. Kira-kira isinya apa, ya?</p>
+<p>Balon pecah: <span id="skor">0</span> 🎈 ketuk balon yang melayang!</p>
 <div class="hati">🎁</div><br>
 <button onclick="buka()">Buka Kejutannya!</button>
 <div id="kejutan">
 <h2>Buat Kaila Syifa Bella</h2>
-<p>Bella itu anak hebat dan disayang!</p>
 <p>Semoga Bella selalu sehat, ceria, dan bahagia ya. Ibumu pasti bangga punya anak sebaik kamu.</p>
-<p>🤗 Peluk dari Om 🤗</p>
+<p>
+<span class="hewan" onclick="sapa('Gajah bilang: Bella hebat!')">🐘</span>
+<span class="hewan" onclick="sapa('Kelinci bilang: Bella ceria!')">🐰</span>
+<span class="hewan" onclick="sapa('Kucing bilang: Bella disayang!')">🐱</span>
+<span class="hewan" onclick="sapa('Panda bilang: Bella lucu!')">🐼</span>
+</p>
+<p id="pesan">Ketuk hewannya ya</p>
+<button onclick="peluk()">Kirim Peluk Buat Om 🤗</button>
+<p>Peluk terkirim: <span id="jumlah">0</span></p>
+<button onclick="hujan()">Hujan Bintang ⭐</button>
+</div>
 </div>
 <script>
-function buka(){document.getElementById('kejutan').style.display='block';}
+let n=0,skor=0;
+function sapa(t){document.getElementById('pesan').textContent=t;}
+function peluk(){n++;document.getElementById('jumlah').textContent=n;}
+function hujan(){
+for(let i=0;i<40;i++){
+let s=document.createElement('div');s.textContent='⭐';
+s.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(14+Math.random()*22)+'px;transition:2.5s;z-index:9';
+document.body.appendChild(s);
+setTimeout(()=>{s.style.top='110vh'},50);
+setTimeout(()=>s.remove(),2700);
+}}
+function buka(){
+document.getElementById('kejutan').style.display='block';
+for(let i=0;i<60;i++){
+let s=document.createElement('div');s.textContent='🎉';
+s.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(16+Math.random()*24)+'px;transition:2.5s;z-index:9';
+document.body.appendChild(s);
+setTimeout(()=>{s.style.top='110vh'},50);
+setTimeout(()=>s.remove(),2700);
+}}
+for(let i=0;i<10;i++){
+let b=document.createElement('div');b.className='balon';b.textContent='🎈';
+b.style.left=(Math.random()*92)+'vw';b.style.animationDelay=(i*0.8)+'s';
+b.onclick=function(){b.textContent='💥';skor++;document.getElementById('skor').textContent=skor;setTimeout(()=>b.remove(),300);};
+document.body.appendChild(b);
+}
+for(let i=0;i<30;i++){
+let st=document.createElement('div');st.className='bintang';st.textContent='✦';
+st.style.left=(Math.random()*96)+'vw';st.style.top=(Math.random()*90)+'vh';
+st.style.fontSize=(10+Math.random()*16)+'px';
+document.body.appendChild(st);
+}
 </script>
 </body>
 </html>
