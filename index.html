@@ -3,34 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kejutan Buat Bella</title>
+<title>Game Kejutan Buat Bella</title>
 <style>
-body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,indigo,purple,hotpink);color:white;text-align:center;padding:50px 20px;min-height:100vh;overflow-x:hidden}
-h1{font-size:46px}.nama{color:pink}
-button{background:deeppink;color:white;border:none;padding:16px 32px;border-radius:30px;font-size:18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);margin:6px}
-#kejutan{display:none;margin:30px auto;max-width:440px;background:darkviolet;padding:24px;border-radius:20px}
-.hati{font-size:60px;animation:naik 1s infinite alternate}
-@keyframes naik{from{transform:translateY(0)}to{transform:translateY(-14px)}}
-.balon{position:fixed;bottom:-70px;font-size:42px;animation:terbang 8s linear infinite;z-index:1;cursor:pointer}
-@keyframes terbang{to{transform:translateY(-120vh)}}
-.bintang{position:fixed;color:gold;animation:kelip 1.2s infinite alternate;z-index:1}
-@keyframes kelip{from{opacity:.2}to{opacity:1}}
-.isi{position:relative;z-index:2}
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,indigo,purple,hotpink);color:white;text-align:center;padding:40px 16px;min-height:100vh;overflow-x:hidden}
+h1{font-size:44px}.nama{color:pink}
+button{background:deeppink;color:white;border:none;padding:14px 26px;border-radius:30px;font-size:17px;cursor:pointer;margin:6px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.jawab{background:white;color:purple;font-weight:bold}
+.kotak{margin:24px auto;max-width:480px;background:darkviolet;padding:22px;border-radius:20px}
+.balon{font-size:58px;cursor:pointer;margin:10px;display:inline-block;animation:naik 1s infinite alternate}
+@keyframes naik{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.kata{display:inline-block;background:white;color:purple;font-weight:bold;padding:8px 14px;border-radius:16px;margin:4px;min-width:44px}
 .hewan{font-size:48px;cursor:pointer;margin:0 8px}
-.pelangi{background:linear-gradient(90deg,red,orange,gold,lime,cyan,violet);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:bold;font-size:22px}
+.kartu{font-size:42px;background:white;border-radius:16px;padding:14px 18px;margin:6px;cursor:pointer;display:inline-block;min-width:52px}
+#menang{display:none}
+#arena{position:relative;height:220px;background:indigo;border-radius:16px;overflow:hidden}
+.bintangJatuh{position:absolute;font-size:36px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="isi">
-<p>Kejutan spesial buat kamu</p>
+<p>Game kejutan spesial buat kamu</p>
 <h1>Hai, <span class="nama">Bella!</span></h1>
-<p class="pelangi">Bella itu anak hebat dan disayang!</p>
-<p>Ada kotak kejutan yang lagi nungguin kamu. Kira-kira isinya apa, ya?</p>
-<p>Balon pecah: <span id="skor">0</span> 🎈 ketuk balon yang melayang!</p>
-<div class="hati">🎁</div><br>
-<button onclick="buka()">Buka Kejutannya!</button>
-<div id="kejutan">
-<h2>Buat Kaila Syifa Bella</h2>
+<p>Pecahin 6 balon ini buat ngumpulin kata rahasianya!</p>
+<p>Skor balon pecah: <b id="skor">0</b> / 6</p>
+<div id="balon"></div>
+<div class="kotak">
+<p>Kata rahasia kamu:</p>
+<div id="kata"></div>
+<p id="pesan">Ketuk balonnya satu-satu ya 🎈</p>
+</div>
+<div class="kotak">
+<h2>🧩 Teka-Teki Buat Bella</h2>
+<p>Bintang kamu: <b id="bintang">0</b> ⭐</p>
+<p id="soal"></p>
+<div id="pilihan"></div>
+<p id="hasil"></p>
+</div>
+<div class="kotak">
+<h2>🃏 Game Ingatan Hewan</h2>
+<p>Ketuk kartu, cari pasangan hewan yang sama!</p>
+<p>Pasangan ketemu: <b id="pasangan">0</b> / 4</p>
+<div id="kartu"></div>
+<p id="pesanKartu"></p>
+</div>
+<div class="kotak">
+<h2>⭐ Tangkap Bintang</h2>
+<p>Ketuk bintang yang muncul secepatnya!</p>
+<p>Bintang ketangkap: <b id="tangkap">0</b></p>
+<button onclick="mulaiBintang()">Mulai Tangkap Bintang</button>
+<div id="arena"></div>
+</div>
+<div class="kotak" id="menang">
+<h2>🎉 Buat Kaila Syifa Bella 🎉</h2>
+<p>Bella itu anak hebat dan disayang!</p>
 <p>Semoga Bella selalu sehat, ceria, dan bahagia ya. Ibumu pasti bangga punya anak sebaik kamu.</p>
 <p>
 <span class="hewan" onclick="sapa('Gajah bilang: Bella hebat!')">🐘</span>
@@ -38,26 +62,100 @@ button{background:deeppink;color:white;border:none;padding:16px 32px;border-radi
 <span class="hewan" onclick="sapa('Kucing bilang: Bella disayang!')">🐱</span>
 <span class="hewan" onclick="sapa('Panda bilang: Bella lucu!')">🐼</span>
 </p>
-<p id="pesan">Ketuk hewannya ya</p>
+<p id="sapa">Ketuk hewannya ya</p>
 <button onclick="peluk()">Kirim Peluk Buat Om 🤗</button>
 <p>Peluk terkirim: <span id="jumlah">0</span></p>
 <button onclick="hujan()">Hujan Bintang ⭐</button>
 </div>
-</div>
 <script>
-let n=0,skor=0;
-function sapa(t){document.getElementById('pesan').textContent=t;}
-function peluk(){n++;document.getElementById('jumlah').textContent=n;}
+let kataRahasia=['Bella','itu','anak','hebat','dan','disayang!'];
+let pecah=0,pelukN=0;
+let area=document.getElementById('balon');
+let kataArea=document.getElementById('kata');
+kataRahasia.forEach(function(){let k=document.createElement('span');k.className='kata';k.textContent='?';kataArea.appendChild(k);});
+kataRahasia.forEach(function(kata,i){
+let b=document.createElement('span');b.className='balon';b.textContent='🎈';
+b.onclick=function(){
+if(b.textContent=='💥')return;
+b.textContent='💥';pecah++;
+document.getElementById('skor').textContent=pecah;
+kataArea.children[i].textContent=kata;
+document.getElementById('pesan').textContent='Dapat kata: '+kata;
+if(pecah==6){document.getElementById('menang').style.display='block';hujan();}
+};
+area.appendChild(b);
+});
+let soal=[
+{t:'Hewan apa yang punya belalai panjang?',p:['Gajah 🐘','Kucing 🐱','Kelinci 🐰'],b:0},
+{t:'Apa warna langit di siang hari?',p:['Hijau','Biru','Merah'],b:1},
+{t:'Buah apa yang kuning dan disukai monyet?',p:['Apel 🍎','Jeruk 🍊','Pisang 🍌'],b:2},
+{t:'Berapa hasil 2 + 3?',p:['4','5','6'],b:1},
+{t:'Hewan apa yang bilang meong?',p:['Anjing 🐶','Kucing 🐱','Ayam 🐔'],b:1},
+{t:'Apa yang bersinar di malam hari?',p:['Bulan 🌙','Matahari ☀️','Pelangi 🌈'],b:0},
+{t:'Berapa kaki laba-laba?',p:['6','8','10'],b:1},
+{t:'Buah apa yang merah dan manis?',p:['Stroberi 🍓','Pisang 🍌','Anggur 🍇'],b:0},
+{t:'Hewan apa yang bisa terbang?',p:['Ikan 🐟','Kuda 🐴','Burung 🐦'],b:2},
+{t:'Berapa hasil 4 + 4?',p:['7','8','9'],b:1}
+];
+let idx=0,bintang=0;
+function tampilSoal(){
+if(idx>=soal.length){
+document.getElementById('soal').textContent='Teka-teki selesai! Bella dapat '+bintang+' bintang ⭐';
+document.getElementById('pilihan').innerHTML='';hujan();return;
+}
+document.getElementById('soal').textContent=(idx+1)+'. '+soal[idx].t;
+let p=document.getElementById('pilihan');p.innerHTML='';
+soal[idx].p.forEach(function(j,i){
+let btn=document.createElement('button');btn.className='jawab';btn.textContent=j;
+btn.onclick=function(){
+if(i==soal[idx].b){bintang++;document.getElementById('hasil').textContent='Benar! Bella pintar! 🎉';}
+else{document.getElementById('hasil').textContent='Belum tepat, tetap semangat ya! 💪';}
+document.getElementById('bintang').textContent=bintang;
+idx++;setTimeout(tampilSoal,900);
+};
+p.appendChild(btn);
+});
+}
+tampilSoal();
+let hewanKartu=['🐘','🐰','🐱','🐼','🐘','🐰','🐱','🐼'];
+hewanKartu.sort(function(){return Math.random()-0.5;});
+let terbuka=[],pasangan=0;
+let areaKartu=document.getElementById('kartu');
+hewanKartu.forEach(function(h){
+let k=document.createElement('span');k.className='kartu';k.textContent='❓';k.dataset.hewan=h;
+k.onclick=function(){
+if(k.textContent!='❓'||terbuka.length==2)return;
+k.textContent=h;terbuka.push(k);
+if(terbuka.length==2){
+if(terbuka[0].dataset.hewan==terbuka[1].dataset.hewan){
+pasangan++;document.getElementById('pasangan').textContent=pasangan;
+document.getElementById('pesanKartu').textContent='Pasangan ketemu! 🎉';
+terbuka=[];
+if(pasangan==4){document.getElementById('pesanKartu').textContent='Semua pasangan ketemu! Bella hebat! 🏆';hujan();}
+}else{
+document.getElementById('pesanKartu').textContent='Belum sama, coba lagi ya';
+setTimeout(function(){terbuka[0].textContent='❓';terbuka[1].textContent='❓';terbuka=[];},800);
+}
+}
+};
+areaKartu.appendChild(k);
+});
+let tangkap=0,timerBintang=null;
+function mulaiBintang(){
+let arena=document.getElementById('arena');arena.innerHTML='';
+clearInterval(timerBintang);
+timerBintang=setInterval(function(){
+let s=document.createElement('div');s.className='bintangJatuh';s.textContent='⭐';
+s.style.left=(Math.random()*85)+'%';s.style.top=(Math.random()*75)+'%';
+s.onclick=function(){tangkap++;document.getElementById('tangkap').textContent=tangkap;s.remove();};
+arena.appendChild(s);
+setTimeout(function(){if(s.parentNode)s.remove();},1200);
+},700);
+setTimeout(function(){clearInterval(timerBintang);arena.innerHTML='<p style="padding-top:90px">Selesai! Bintang ketangkap: '+tangkap+' ⭐</p>';hujan();},15000);
+}
+function sapa(t){document.getElementById('sapa').textContent=t;}
+function peluk(){pelukN++;document.getElementById('jumlah').textContent=pelukN;}
 function hujan(){
-for(let i=0;i<40;i++){
-let s=document.createElement('div');s.textContent='⭐';
-s.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(14+Math.random()*22)+'px;transition:2.5s;z-index:9';
-document.body.appendChild(s);
-setTimeout(()=>{s.style.top='110vh'},50);
-setTimeout(()=>s.remove(),2700);
-}}
-function buka(){
-document.getElementById('kejutan').style.display='block';
 for(let i=0;i<60;i++){
 let s=document.createElement('div');s.textContent='🎉';
 s.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(16+Math.random()*24)+'px;transition:2.5s;z-index:9';
@@ -65,18 +163,6 @@ document.body.appendChild(s);
 setTimeout(()=>{s.style.top='110vh'},50);
 setTimeout(()=>s.remove(),2700);
 }}
-for(let i=0;i<10;i++){
-let b=document.createElement('div');b.className='balon';b.textContent='🎈';
-b.style.left=(Math.random()*92)+'vw';b.style.animationDelay=(i*0.8)+'s';
-b.onclick=function(){b.textContent='💥';skor++;document.getElementById('skor').textContent=skor;setTimeout(()=>b.remove(),300);};
-document.body.appendChild(b);
-}
-for(let i=0;i<30;i++){
-let st=document.createElement('div');st.className='bintang';st.textContent='✦';
-st.style.left=(Math.random()*96)+'vw';st.style.top=(Math.random()*90)+'vh';
-st.style.fontSize=(10+Math.random()*16)+'px';
-document.body.appendChild(st);
-}
 </script>
 </body>
 </html>
